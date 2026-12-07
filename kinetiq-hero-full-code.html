@@ -1,0 +1,824 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+.kinetiq-page,
+.kinetiq-page *{
+  box-sizing:border-box;
+}
+
+.kinetiq-page{
+  font-family:Inter,sans-serif;
+  color:#111;
+  background:#f8f5f4;
+  padding:25px 4.5% 30px;
+  overflow:hidden;
+  position:relative;
+  isolation:isolate;
+  min-height:850px;
+}
+
+.kinetiq-page:before{
+  content:"";
+  position:absolute;
+  width:600px;
+  height:600px;
+  border-radius:50%;
+  background:#ffd8d6;
+  filter:blur(110px);
+  right:-180px;
+  top:-100px;
+  opacity:.65;
+  z-index:-1;
+}
+
+.kinetiq-page:after{
+  content:"";
+  position:absolute;
+  width:350px;
+  height:250px;
+  background:#ff2929;
+  filter:blur(100px);
+  left:-200px;
+  bottom:-130px;
+  opacity:.65;
+  z-index:-1;
+}
+
+/* HEADER */
+
+.kinetiq-header{
+  height:65px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:relative;
+  z-index:10;
+}
+
+.kinetiq-brand{
+  font-size:28px;
+  font-weight:900;
+  letter-spacing:-1.8px;
+  white-space:nowrap;
+}
+
+.kinetiq-brand span{
+  color:#f22b2b;
+  font-size:39px;
+  vertical-align:middle;
+}
+
+.kinetiq-navigation{
+  display:flex;
+  align-items:center;
+  gap:32px;
+  padding:12px 22px;
+  border:1px solid rgba(255,255,255,.9);
+  border-radius:50px;
+  background:rgba(255,255,255,.55);
+  backdrop-filter:blur(20px);
+}
+
+.kinetiq-navigation a{
+  text-decoration:none;
+  color:#171717;
+  font-size:13px;
+  font-weight:600;
+  white-space:nowrap;
+}
+
+.kinetiq-navigation a:first-child{
+  background:#f52929;
+  color:white;
+  padding:10px 23px;
+  border-radius:30px;
+}
+
+.kinetiq-actions{
+  display:flex;
+  align-items:center;
+  gap:25px;
+}
+
+.kinetiq-search{
+  font-size:26px;
+}
+
+.kinetiq-bag{
+  font-size:24px;
+  position:relative;
+}
+
+.kinetiq-bag small{
+  position:absolute;
+  right:-10px;
+  top:-10px;
+  background:#f22c2c;
+  color:white;
+  width:19px;
+  height:19px;
+  border-radius:50%;
+  font-size:10px;
+  display:grid;
+  place-items:center;
+}
+
+.kinetiq-start{
+  text-decoration:none;
+  color:white;
+  background:#101114;
+  padding:15px 25px;
+  border-radius:40px;
+  font-size:12px;
+  font-weight:700;
+  transition:.3s;
+}
+
+.kinetiq-start:hover{
+  background:#f22c2c;
+}
+
+/* HERO */
+
+.kinetiq-main{
+  display:grid;
+  grid-template-columns:43% 57%;
+  min-height:480px;
+  align-items:center;
+  position:relative;
+}
+
+.kinetiq-copy{
+  padding-left:25px;
+  position:relative;
+  z-index:4;
+  animation:kinetiq-appear .9s ease both;
+}
+
+.kinetiq-label{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  background:rgba(255,255,255,.65);
+  padding:9px 16px;
+  border-radius:30px;
+  font-size:12px;
+  font-weight:700;
+  box-shadow:0 5px 20px #00000008;
+}
+
+.kinetiq-label i{
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:#f22c2c;
+}
+
+.kinetiq-copy h1{
+  font-size:clamp(75px,9vw,120px);
+  font-weight:900;
+  letter-spacing:-9px;
+  line-height:.88;
+  margin:25px 0;
+}
+
+.kinetiq-copy h1 span{
+  display:block;
+}
+
+.kinetiq-copy h1 .running{
+  color:#171717;
+}
+
+.kinetiq-copy p{
+  max-width:390px;
+  font-size:15px;
+  line-height:1.7;
+  color:#55545a;
+  margin-bottom:25px;
+}
+
+.kinetiq-explore{
+  display:inline-flex;
+  align-items:center;
+  gap:35px;
+  padding:7px 8px 7px 25px;
+  background:#30373b;
+  color:white;
+  text-decoration:none;
+  border-radius:40px;
+  font-size:13px;
+  font-weight:700;
+  transition:.3s;
+}
+
+.kinetiq-explore span{
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  background:#f32b2b;
+  display:grid;
+  place-items:center;
+  font-size:23px;
+}
+
+.kinetiq-explore:hover{
+  background:#f22c2c;
+  transform:translateY(-3px);
+}
+
+/* HERO SHOE */
+
+.kinetiq-showcase{
+  height:475px;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  isolation:isolate;
+}
+
+.kinetiq-orbit{
+  position:absolute;
+  width:430px;
+  height:430px;
+  border-radius:50%;
+  background:linear-gradient(130deg,#b9efc4,#e9f8e8 45%,#46bd62);
+  z-index:-2;
+  animation:kinetiq-pulse 6s ease-in-out infinite;
+}
+
+.kinetiq-orbit:after{
+  content:"";
+  position:absolute;
+  width:115%;
+  height:55%;
+  left:-8%;
+  top:28%;
+  border:35px solid white;
+  border-radius:50%;
+  transform:rotate(-23deg);
+  opacity:.95;
+}
+
+.kinetiq-ribbon{
+  position:absolute;
+  width:480px;
+  height:200px;
+  border:32px solid #f52d2d;
+  border-left-color:transparent;
+  border-bottom-color:transparent;
+  border-radius:50%;
+  transform:rotate(-20deg);
+  z-index:-1;
+  filter:drop-shadow(0 10px 10px #f22c2c25);
+  animation:kinetiq-ribbon 8s ease-in-out infinite;
+}
+
+.kinetiq-shoe{
+  width:100%;
+  max-width:610px;
+  height:420px;
+  object-fit:contain;
+  position:relative;
+  z-index:2;
+  /* Shoe ko background ke saath blend karne ke liye.
+     Best result ke liye src mein transparent PNG/WebP shoe image use karein. */
+  mix-blend-mode:multiply;
+  background:transparent;
+  filter:drop-shadow(0 30px 25px #00000025);
+  animation:kinetiq-shoe-float 5s ease-in-out infinite;
+  transition:.5s;
+}
+
+.kinetiq-showcase:hover .kinetiq-shoe{
+  transform:scale(1.06) rotate(-5deg);
+}
+
+.kinetiq-360{
+  position:absolute;
+  right:4%;
+  bottom:75px;
+  z-index:4;
+  width:125px;
+  height:125px;
+  border:1px solid rgba(255,255,255,.9);
+  border-radius:20px;
+  background:rgba(255,255,255,.45);
+  backdrop-filter:blur(20px);
+  box-shadow:0 15px 40px #00000012;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  font-size:27px;
+  font-weight:800;
+  transform:rotate(-7deg);
+}
+
+.kinetiq-360 small{
+  font-size:28px;
+}
+
+/* PLATFORM */
+
+.kinetiq-platform{
+  position:absolute;
+  width:72%;
+  height:62px;
+  bottom:0;
+  border-radius:50%;
+  background:linear-gradient(180deg,#fff,#777 60%,#171717);
+  box-shadow:
+  0 15px 25px #00000030,
+  0 7px 0 #f22c2c,
+  0 12px 30px #ff373750;
+  z-index:-1;
+}
+
+/* FLOATING BALLS */
+
+.kinetiq-ball{
+  position:absolute;
+  width:45px;
+  height:45px;
+  border-radius:50%;
+  background:radial-gradient(circle at 30% 25%,white,#e9dfe0 55%,#b8aeb0);
+  box-shadow:0 12px 20px #00000010;
+  animation:kinetiq-ball-float 4s ease-in-out infinite;
+}
+
+.kinetiq-ball.one{
+  top:75px;
+  left:10%;
+}
+
+.kinetiq-ball.two{
+  bottom:35px;
+  left:2%;
+  width:80px;
+  height:80px;
+}
+
+.kinetiq-ball.three{
+  top:100px;
+  right:-3%;
+  background:radial-gradient(circle at 30% 25%,#ff8989,#f22b2b 65%,#a50000);
+}
+
+.kinetiq-ball.four{
+  bottom:50px;
+  right:0;
+  background:radial-gradient(circle at 30% 25%,#ff8989,#f22b2b 65%,#a50000);
+}
+
+/* BOTTOM CARDS */
+
+.kinetiq-bottom{
+  display:grid;
+  grid-template-columns:1.08fr .95fr 1.05fr;
+  gap:22px;
+  position:relative;
+  z-index:5;
+  margin-top:0;
+}
+
+.kinetiq-card{
+  min-height:165px;
+  border-radius:25px;
+  overflow:hidden;
+  position:relative;
+  transition:.4s;
+}
+
+.kinetiq-card:hover{
+  transform:translateY(-7px);
+}
+
+/* PRODUCT CARD */
+
+.kinetiq-product{
+  background:rgba(255,255,255,.63);
+  border:1px solid white;
+  backdrop-filter:blur(25px);
+  padding:25px;
+  box-shadow:0 15px 35px #0000000c;
+}
+
+.kinetiq-product h3{
+  font-size:20px;
+  margin:0 0 8px;
+}
+
+.kinetiq-product .price{
+  font-size:30px;
+  font-weight:800;
+}
+
+.kinetiq-product .old{
+  color:#888;
+  text-decoration:line-through;
+  font-size:16px;
+  margin-left:8px;
+}
+
+.kinetiq-product img{
+  position:absolute;
+  width:52%;
+  height:140px;
+  object-fit:contain;
+  bottom:0;
+  left:0;
+  filter:drop-shadow(0 10px 8px #00000022);
+}
+
+.kinetiq-stars{
+  color:#f22c2c;
+  font-size:15px;
+  margin-top:8px;
+}
+
+.kinetiq-stars small{
+  color:#222;
+  font-size:11px;
+}
+
+.kinetiq-sale{
+  position:absolute;
+  right:15px;
+  top:14px;
+  background:#f22c2c;
+  color:white;
+  padding:8px 14px;
+  border-radius:30px;
+  font-weight:800;
+  font-size:12px;
+}
+
+/* SERVICES CARD */
+
+.kinetiq-services{
+  background:rgba(255,255,255,.55);
+  backdrop-filter:blur(25px);
+  border:1px solid white;
+  display:flex;
+  align-items:center;
+  justify-content:space-around;
+  padding:20px 10px;
+  box-shadow:0 15px 35px #0000000c;
+}
+
+.kinetiq-service-item{
+  flex:1;
+  text-align:center;
+  border-right:1px solid #aaa;
+  padding:5px;
+}
+
+.kinetiq-service-item:last-child{
+  border:0;
+}
+
+.kinetiq-service-item b{
+  display:block;
+  font-size:30px;
+  font-weight:400;
+  margin-bottom:14px;
+}
+
+.kinetiq-service-item span{
+  font-size:12px;
+  line-height:1.5;
+  font-weight:600;
+}
+
+/* PERFORMANCE CARD */
+
+.kinetiq-performance{
+  background:#101116;
+  color:white;
+  display:flex;
+  align-items:center;
+  padding:25px;
+}
+
+.kinetiq-performance img{
+  position:absolute;
+  width:60%;
+  height:100%;
+  right:0;
+  top:0;
+  object-fit:cover;
+  opacity:.85;
+}
+
+.kinetiq-performance:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,#101116 10%,transparent 100%);
+}
+
+.kinetiq-performance-content{
+  position:relative;
+  z-index:2;
+  max-width:190px;
+}
+
+.kinetiq-performance h3{
+  font-size:22px;
+  line-height:1.2;
+  margin:0;
+}
+
+.kinetiq-performance p{
+  color:#ff3434;
+  font-size:25px;
+  margin:10px 0 0;
+}
+
+/* ANIMATIONS */
+
+@keyframes kinetiq-shoe-float{
+  0%,100%{transform:translateY(0) rotate(-5deg)}
+  50%{transform:translateY(-16px) rotate(-2deg)}
+}
+
+@keyframes kinetiq-pulse{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.04)}
+}
+
+@keyframes kinetiq-ribbon{
+  0%,100%{transform:rotate(-20deg) translateY(0)}
+  50%{transform:rotate(-14deg) translateY(-12px)}
+}
+
+@keyframes kinetiq-ball-float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-18px)}
+}
+
+@keyframes kinetiq-appear{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* TABLET */
+
+@media(max-width:1000px){
+
+  .kinetiq-navigation{gap:15px}
+  .kinetiq-main{grid-template-columns:42% 58%}
+  .kinetiq-copy h1{font-size:78px;letter-spacing:-5px}
+  .kinetiq-showcase{height:390px}
+  .kinetiq-orbit{width:320px;height:320px}
+  .kinetiq-shoe{height:350px}
+  .kinetiq-bottom{gap:12px}
+  .kinetiq-card{min-height:150px}
+}
+
+/* MOBILE */
+
+@media(max-width:650px){
+
+  .kinetiq-page{
+    padding:16px;
+    min-height:auto;
+  }
+
+  .kinetiq-header{
+    height:60px;
+  }
+
+  .kinetiq-brand{font-size:21px}
+  .kinetiq-brand span{font-size:30px}
+
+  .kinetiq-navigation{display:none}
+
+  .kinetiq-actions{gap:15px}
+  .kinetiq-search{font-size:21px}
+  .kinetiq-bag{font-size:20px}
+
+  .kinetiq-start{
+    padding:11px 14px;
+    font-size:10px;
+  }
+
+  .kinetiq-main{
+    grid-template-columns:1fr;
+    padding-top:35px;
+    min-height:auto;
+  }
+
+  .kinetiq-copy{padding:0 5px}
+
+  .kinetiq-copy h1{
+    font-size:clamp(70px,16vw,100px);
+    letter-spacing:-6px;
+    margin:23px 0;
+  }
+
+  .kinetiq-copy p{
+    font-size:13px;
+    max-width:340px;
+  }
+
+  .kinetiq-showcase{
+    height:330px;
+    margin-top:10px;
+  }
+
+  .kinetiq-orbit{
+    width:270px;
+    height:270px;
+  }
+
+  .kinetiq-ribbon{
+    width:320px;
+    height:150px;
+    border-width:22px;
+  }
+
+  .kinetiq-shoe{
+    height:300px;
+  }
+
+  .kinetiq-360{
+    width:80px;
+    height:80px;
+    font-size:19px;
+    right:0;
+    bottom:35px;
+  }
+
+  .kinetiq-360 small{font-size:19px}
+
+  .kinetiq-platform{
+    height:35px;
+    width:80%;
+  }
+
+  .kinetiq-ball.one{width:25px;height:25px}
+  .kinetiq-ball.two{width:45px;height:45px}
+
+  .kinetiq-bottom{
+    grid-template-columns:1fr;
+    gap:14px;
+    margin-top:20px;
+  }
+
+  .kinetiq-card{min-height:175px}
+
+  .kinetiq-product img{
+    height:145px;
+    width:55%;
+  }
+
+  .kinetiq-services{min-height:160px}
+  .kinetiq-performance{min-height:180px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .kinetiq-page *,
+  .kinetiq-page *:before{
+    animation:none!important;
+    transition:none!important;
+  }
+}
+</style>
+
+<section class="kinetiq-page">
+
+  <header class="kinetiq-header">
+
+    <div class="kinetiq-brand">
+      <span>K</span> KINETIQ
+    </div>
+
+    <nav class="kinetiq-navigation">
+      <a href="#">Home</a>
+      <a href="#">Shop⌄</a>
+      <a href="#">Collections⌄</a>
+      <a href="#">About</a>
+      <a href="#">Blog</a>
+      <a href="#">Contact</a>
+    </nav>
+
+    <div class="kinetiq-actions">
+      <div class="kinetiq-search">⌕</div>
+      <div class="kinetiq-bag">♧<small>2</small></div>
+      <a href="#" class="kinetiq-start">Get Started →</a>
+    </div>
+
+  </header>
+
+  <main class="kinetiq-main">
+
+    <div class="kinetiq-copy">
+
+      <div class="kinetiq-label">
+        <i></i> New Arrival 2025
+      </div>
+
+      <h1>
+        Nike
+        <span class="running">Running</span>
+      </h1>
+
+      <p>
+        ZoomX cushioning designed to help you
+        stay on your feet today, tomorrow,
+        and beyond.
+      </p>
+
+      <a href="#" class="kinetiq-explore">
+        Explore Now
+        <span>→</span>
+      </a>
+
+    </div>
+
+    <div class="kinetiq-showcase">
+
+      <div class="kinetiq-orbit"></div>
+      <div class="kinetiq-ribbon"></div>
+
+      <div class="kinetiq-ball one"></div>
+      <div class="kinetiq-ball two"></div>
+      <div class="kinetiq-ball three"></div>
+      <div class="kinetiq-ball four"></div>
+
+      <img
+        class="kinetiq-shoe"
+        src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1200"
+        alt="Running shoe">
+
+      <div class="kinetiq-360">
+        360°
+        <small>↻</small>
+      </div>
+
+      <div class="kinetiq-platform"></div>
+
+    </div>
+
+  </main>
+
+  <section class="kinetiq-bottom">
+
+    <div class="kinetiq-card kinetiq-product">
+
+      <div class="kinetiq-sale">-20%</div>
+
+      <h3>Nike Air Max</h3>
+
+      <span class="price">$250</span>
+      <span class="old">$320</span>
+
+      <div class="kinetiq-stars">
+        ★★★★★ <small>4.8 (1.2k reviews)</small>
+      </div>
+
+      <img
+        src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"
+        alt="Nike Air Max">
+
+    </div>
+
+    <div class="kinetiq-card kinetiq-services">
+
+      <div class="kinetiq-service-item">
+        <b>◇</b>
+        <span>Premium<br>Quality</span>
+      </div>
+
+      <div class="kinetiq-service-item">
+        <b>♧</b>
+        <span>Free<br>Shipping</span>
+      </div>
+
+      <div class="kinetiq-service-item">
+        <b>♢</b>
+        <span>Secure<br>Payment</span>
+      </div>
+
+    </div>
+
+    <div class="kinetiq-card kinetiq-performance">
+
+      <img
+        src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=900"
+        alt="Running performance">
+
+      <div class="kinetiq-performance-content">
+        <h3>Step Into<br>Performance</h3>
+        <p>━━━━</p>
+      </div>
+
+    </div>
+
+  </section>
+
+</section>
